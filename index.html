@@ -21,6 +21,7 @@ header img.banner{width:100%;height:auto;display:block;border-radius:0 0 12px 12
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{border:1px solid #444;border-radius:999px;padding:6px 14px;font-size:14px;color:#ddd}
 .xbtn{display:inline-block;background:#f5f5f5;color:#111;font-weight:700;border-radius:999px;padding:6px 20px;margin:8px 0;text-decoration:none;font-size:14px}
+#topSearch{display:block;width:100%;background:#1d1d1d;color:#eee;border:1px solid #555;border-radius:999px;padding:12px 18px;font-size:16px;margin:10px 0}
 nav{position:sticky;top:0;background:#121212ee;backdrop-filter:blur(6px);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;z-index:10}
 nav a{border:1px solid #444;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;color:var(--c,#eee)}
 nav a small{font-weight:400;color:#bbb}
@@ -79,6 +80,7 @@ footer a{margin-right:14px}
 <span class="chip">2026年12月21日時点</span>
 </div>
 <a class="xbtn" href="https://x.com/OIL1156703" target="_blank" rel="noopener">X</a>
+<input type="search" id="topSearch" placeholder="🔍 記事を検索（タイトル・キーワード）">
 </header>
 <nav><a href="#top" data-nav="top" class="on">TOP</a><a href="#nn" data-nav="nn" style="--c:#ff6b81">NN <small>11件</small></a><a href="#ns" data-nav="ns" style="--c:#6cb2ff">NS <small>14件</small></a><a href="#ghr" data-nav="ghr" style="--c:#3fd0c9">GHR <small>27件</small></a><a href="#nuki" data-nav="nuki" style="--c:#ffa94d">抜き系 <small>28件</small></a><a href="#other" data-nav="other" style="--c:#cccccc">その他 <small>18件</small></a><a href="#all" data-nav="all" style="--c:#ffd94d">全記事 <small>98件</small></a></nav>
 <main>
@@ -369,6 +371,11 @@ document.querySelectorAll("#areaFilters button").forEach(function(b){
 });
 document.getElementById("codocOnly").addEventListener("change",applyFilter);
 document.getElementById("kwSearch").addEventListener("input",applyFilter);
+document.getElementById("topSearch").addEventListener("input",function(){
+  document.getElementById("kwSearch").value=this.value;
+  if((location.hash||"#top")!=="#all"){location.hash="all";}
+  applyFilter();
+});
 function applyFilter(){
   var only=document.getElementById("codocOnly").checked;
   var kw=document.getElementById("kwSearch").value.trim();
