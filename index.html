@@ -13,13 +13,18 @@
 <link rel="apple-touch-icon" href="banner.webp">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#121212;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.6}
+body{margin:0;background:#121212;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.6;font-size:16px}
 a{color:inherit}
 .wrap{max-width:1024px;margin:0 auto;padding:0 14px 48px}
 header img.banner{width:100%;height:auto;display:block;border-radius:0 0 12px 12px}
 .subtitle{font-size:17px;margin:18px 2px 14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{border:1px solid #444;border-radius:999px;padding:6px 14px;font-size:14px;color:#ddd}
+a.chip{text-decoration:none;background:#1d1d1d}
+.agroup{scroll-margin-top:64px}
+.backtop{margin-top:28px}
+.backtop a{color:#9db8d2}
+.totop{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#f5f5f5;color:#111;text-align:center;line-height:44px;font-size:20px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px #000a;z-index:20}
 .xbtn{display:inline-block;background:#f5f5f5;color:#111;font-weight:700;border-radius:999px;padding:6px 20px;margin:8px 0;text-decoration:none;font-size:14px}
 #topSearch{display:block;width:100%;background:#1d1d1d;color:#eee;border:1px solid #555;border-radius:999px;padding:12px 18px;font-size:16px;margin:10px 0}
 nav{position:sticky;top:0;background:#121212ee;backdrop-filter:blur(6px);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;z-index:10}
@@ -48,7 +53,7 @@ img.thumb{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .tag{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid #555;color:#ddd}
 .tag.area{background:#2b2b2b}
 .tag.cat{color:var(--c);border-color:var(--c);font-weight:700}
-.acard .title{text-decoration:none;font-size:15px;font-weight:600;line-height:1.5}
+.acard .title{text-decoration:none;font-size:16px;font-weight:600;line-height:1.55}
 .meta{font-size:14px;color:#bbb}
 .price{color:#fff;font-weight:700;font-size:16px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
@@ -95,6 +100,7 @@ footer a{margin-right:14px}
 <p>掲載データは2026年12月20日時点のワクスト／codoc公開記事に基づきます。価格はその時点のものです。</p>
 </footer>
 </div>
+<a class="totop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
 <script>
 document.getElementById("topSearch").addEventListener("input",function(){
   var v=this.value;
